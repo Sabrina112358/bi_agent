@@ -1,0 +1,96 @@
+# Catálogo de métricas derivadas da base abt_fiel.
+#
+# Cada métrica tem:
+#   nome        rótulo exibido na resposta
+#   descricao   explicação de negócio (vai para o prompt do LLM)
+#   sinonimos   termos que o usuário pode usar (minúsculas, sem acento)
+#   formato     inteiro | numero | percentual (percentual: valor 0–1 exibido como %)
+#   e UMA das formas de cálculo:
+#     sql                      agregação fixa (a operação pedida na pergunta é ignorada)
+#     expressao + agregacao    expressão por linha + agregação padrão (sum|average|max|min|count|median);
+#                              a pergunta pode trocar a agregação ("média de pontos líquidos")
+#
+# As expressões são SQL do DuckDB e só podem usar colunas de dicionario.yaml.
+
+metricas:
+  clientes:
+    nome: Clientes
+    descricao: Quantidade de clientes distintos (cada idCliente conta uma vez, mesmo com vários snapshots).
+    sinonimos: [clientes, numero de clientes, quantidade de clientes, base de clientes]
+    sql: count(DISTINCT "idCliente")
+    formato: inteiro
+
+  snapshots:
+    nome: Registros (snapshots)
+    descricao: Quantidade de linhas da base (um cliente pode ter várias linhas, uma por dtRef).
+    sinonimos: [registros, linhas, snapshots]
+    sql: count(*)
+    formato: inteiro
+
+  datas_referencia:
+    nome: Datas de referência (safras)
+    descricao: Quantidade de datas de referência (dtRef) distintas.
+    sinonimos: [safras, datas de referencia, quantidade de safras, numero de safras]
+    sql: count(DISTINCT "dtRef")
+    formato: inteiro
+
+  taxa_fidelizacao:
+    nome: Taxa de fidelização
+    descricao: Proporção de registros com flFiel = 1, ou seja, que estão na fase 02-Fiel 28 dias depois do dtRef (variável resposta do modelo).
+    sinonimos: [taxa de fidelizacao, taxa de fieis, fidelizacao, percentual de fieis]
+    sql: avg("flFiel")
+    formato: percentual
+
+  pontos_liquidos:
+    nome: Pontos líquidos
+    descricao: Pontos ganhos menos pontos gastos ao longo da vida do cliente.
+    sinonimos: [pontos liquidos, saldo de pontos, saldo liquido de pontos]
+    # qtdePontosNeg* já é negativo (soma de qtdePontos < 0), por isso a soma.
+    expressao: '"qtdePontosPosVida" + "qtdePontosNegVida"'
+    agregacao: sum
+    formato: numero
+
+  pontos_positivos:
+    nome: Pontos ganhos
+    descricao: Pontos positivos acumulados na vida do cliente.
+    sinonimos: [pontos ganhos, pontos positivos, pontos acumulados]
+    expressao: '"qtdePontosPosVida"'
+    agregacao: sum
+    formato: numero
+
+  transacoes_por_cliente:
+    nome: Transações por cliente
+    descricao: Total de transações na vida dividido pelo número de clientes distintos.
+    sinonimos: [transacoes por cliente, media de transacoes por cliente]
+    sql: sum("qtdTransacoesVida") / nullif(count(DISTINCT "idCliente"), 0)
+    formato: numero
+
+  dias_desde_ultima_atividade:
+    nome: Dias desde a última atividade em cursos
+    descricao: Dias desde a última atividade na plataforma de cursos (não no sistema de pontos). Só ~4% da base tem valor; a média ignora os vazios.
+    sinonimos: [recencia em cursos, dias desde a ultima atividade em cursos, dias sem atividade em cursos]
+    expressao: '"qtdDiasUltiAtividade"'
+    agregacao: average
+    formato: numero
+
+# Dimensões usadas em "por ...". Use `coluna` (uma coluna categórica) ou `sql` (expressão derivada).
+# `ordem: dimensao` ordena o resultado pela dimensão (útil para tempo) em vez do valor.
+dimensoes:
+  fase_atual:
+    nome: Fase atual do ciclo de vida
+    coluna: descLifeCycleAtual
+    sinonimos: [fase, fases, fase atual, ciclo de vida, lifecycle, desclifecycleatual]
+  fase_d28:
+    nome: Fase do ciclo de vida há 28 dias
+    coluna: descLifeCycleD28
+    sinonimos: [fase d28, fase 28 dias atras, ciclo de vida d28, desclifecycled28]
+  mes:
+    nome: Mês de referência
+    sql: strftime("dtRef", '%Y-%m')
+    ordem: dimensao
+    sinonimos: [mes, mensal, por mes, safra mensal]
+  ano:
+    nome: Ano de referência
+    sql: CAST(year("dtRef") AS VARCHAR)
+    ordem: dimensao
+    sinonimos: [ano, anual, por ano]
