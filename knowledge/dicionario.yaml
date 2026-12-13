@@ -1,0 +1,709 @@
+# Dicionário de dados da base abt_fiel.
+# Gerado a partir dos nomes das colunas, revisado e validado contra o SQL do loyalty-predict
+# (target.sql, life_cycle.sql, fs_*.sql) em 13/12/2026. `revisar: true` marca o que ainda precisa de confirmação.
+# Campos: descricao, tipo (data|id|flag|numerica|categorica), unidade, janela, sinonimos, valores.
+# Sinônimos sem acento e em minúsculas (o agente remove acentos da pergunta antes de comparar).
+
+tabela: abt_fiel
+colunas:
+  dtRef:
+    descricao: Data de referência da safra. Cada cliente pode aparecer em várias datas.
+    tipo: data
+    sinonimos:
+    - data de referencia
+    - safra
+    - snapshot
+    - dtref
+  idCliente:
+    descricao: Identificador do cliente (UUID).
+    tipo: id
+    sinonimos:
+    - id do cliente
+  flFiel:
+    descricao: Indica se o cliente se tornou ou continua fiel após 28 dias.
+    tipo: flag
+    sinonimos:
+    - flag fiel
+    - fiel sim ou nao
+    - target
+  idadeDias:
+    descricao: Idade do cliente na base, em dias desde a primeira atividade.
+    tipo: numerica
+    unidade: dias
+    sinonimos:
+    - idade
+    - idade em dias
+    - tempo de casa
+    - idade do cliente
+  qtdAtivacoesVida:
+    descricao: Quantidade de ativações (dias ativos) — toda a vida do cliente.
+    tipo: numerica
+    unidade: ativacoes
+    janela: Vida
+    sinonimos:
+    - ativacoes
+    - dias ativos
+  qtdAtivacoesVidaD7:
+    descricao: Quantidade de ativações (dias ativos) — últimos 7 dias.
+    tipo: numerica
+    unidade: ativacoes
+    janela: D7
+    sinonimos:
+    - ativacoes d7
+  qtdAtivacoesVidaD14:
+    descricao: Quantidade de ativações (dias ativos) — últimos 14 dias.
+    tipo: numerica
+    unidade: ativacoes
+    janela: D14
+    sinonimos:
+    - ativacoes d14
+    - dias ativos d14
+  qtdAtivacoesVidaD28:
+    descricao: Quantidade de ativações (dias ativos) — últimos 28 dias.
+    tipo: numerica
+    unidade: ativacoes
+    janela: D28
+    sinonimos:
+    - ativacoes d28
+    - dias ativos d28
+  qtdAtivacoesVidaD56:
+    descricao: Quantidade de ativações (dias ativos) — últimos 56 dias.
+    tipo: numerica
+    unidade: ativacoes
+    janela: D56
+    sinonimos:
+    - ativacoes d56
+    - dias ativos d56
+  qtdTransacoesVida:
+    descricao: Quantidade de transações — toda a vida do cliente.
+    tipo: numerica
+    unidade: transacoes
+    janela: Vida
+    sinonimos:
+    - transacoes
+    - interações
+    - ações
+  qtdTransacoesVidaD7:
+    descricao: Quantidade de transações — últimos 7 dias.
+    tipo: numerica
+    unidade: transacoes
+    janela: D7
+    sinonimos:
+    - transacoes d7
+    - interações d7
+    - ações d7
+    - transacoes sete dias
+    - interações sete dias
+    - ações sete dias
+  qtdTransacoesVidaD14:
+    descricao: Quantidade de transações — últimos 14 dias.
+    tipo: numerica
+    unidade: transacoes
+    janela: D14
+    sinonimos:
+    - transacoes d14
+    - interações d14
+    - ações d14
+    - transacoes quatorze dias
+    - interações quatorze dias
+    - ações quatorze dias
+  qtdTransacoesVidaD28:
+    descricao: Quantidade de transações — últimos 28 dias.
+    tipo: numerica
+    unidade: transacoes
+    janela: D28
+    sinonimos:
+    - transacoes d28
+    - interações d28
+    - ações d28
+    - transacoes vinte e oito dias
+    - interações vinte e oito dias
+    - ações vinte e oito dias
+  qtdTransacoesVidaD56:
+    descricao: Quantidade de transações — últimos 56 dias.
+    tipo: numerica
+    unidade: transacoes
+    janela: D56
+    sinonimos:
+    - transacoes d56
+    - interações d56
+    - ações d56
+    - transacoes cinquenta e seis dias
+    - interações cinquenta e seis dias
+    - ações cinquenta e seis dias
+  qtdePontosPosVida:
+    descricao: Pontos positivos (ganhos) — toda a vida do cliente.
+    tipo: numerica
+    unidade: pontos
+    janela: Vida
+    sinonimos:
+    - pontos ganhos
+    - pontos positivos
+  qtdePontosPosD7:
+    descricao: Pontos positivos (ganhos) — últimos 7 dias.
+    tipo: numerica
+    unidade: pontos
+    janela: D7
+    sinonimos:
+    - pontos ganhos d7
+    - pontos positivos d7
+    - pontos ganhos sete dias
+    - pontos positivos sete dias
+  qtdePontosPosD14:
+    descricao: Pontos positivos (ganhos) — últimos 14 dias.
+    tipo: numerica
+    unidade: pontos
+    janela: D14
+    sinonimos:
+    - pontos ganhos d14
+    - pontos positivos d14
+    - pontos ganhos quatorze dias
+    - pontos positivos quatorze dias
+  qtdePontosPosD28:
+    descricao: Pontos positivos (ganhos) — últimos 28 dias.
+    tipo: numerica
+    unidade: pontos
+    janela: D28
+    sinonimos:
+    - pontos ganhos d28
+    - pontos positivos d28
+    - pontos ganhos vinte e oito dias
+    - pontos positivos vinte e oito dias
+  qtdePontosPosD56:
+    descricao: Pontos positivos (ganhos) — últimos 56 dias.
+    tipo: numerica
+    unidade: pontos
+    janela: D56
+    sinonimos:
+    - pontos ganhos d56
+    - pontos positivos d56
+    - pontos ganhos cinquenta e seis dias
+    - pontos positivos cinquenta e seis dias
+  qtdePontosNegVida:
+    descricao: Pontos negativos (gastos/resgatados) — toda a vida do cliente.
+    tipo: numerica
+    unidade: pontos
+    janela: Vida
+    sinonimos:
+    - pontos gastos
+    - pontos negativos
+  qtdePontosNegD7:
+    descricao: Pontos negativos (gastos/resgatados) — últimos 7 dias.
+    tipo: numerica
+    unidade: pontos
+    janela: D7
+    sinonimos:
+    - pontos gastos d7
+    - pontos negativos d7
+    - pontos gastos sete dias
+    - pontos negativos sete dias
+  qtdePontosNegD14:
+    descricao: Pontos negativos (gastos/resgatados) — últimos 14 dias.
+    tipo: numerica
+    unidade: pontos
+    janela: D14
+    sinonimos:
+    - pontos gastos d14
+    - pontos negativos d14
+    - pontos gastos quatorze dias
+    - pontos negativos quatorze dias
+  qtdePontosNegD28:
+    descricao: Pontos negativos (gastos/resgatados) — últimos 28 dias.
+    tipo: numerica
+    unidade: pontos
+    janela: D28
+    sinonimos:
+    - pontos gastos d28
+    - pontos negativos d28
+    - pontos gastos vinte e oito dias
+    - pontos negativos vinte e oito dias
+  qtdePontosNegD56:
+    descricao: Pontos negativos (gastos/resgatados) — últimos 56 dias.
+    tipo: numerica
+    unidade: pontos
+    janela: D56
+    sinonimos:
+    - pontos gastos d56
+    - pontos negativos d56
+    - pontos gastos cinquenta e seis dias
+    - pontos negativos cinquenta e seis dias
+  qtdTransacaoManha:
+    descricao: Quantidade de transações na vida feitas no período da manha (10h–14h, hora UTC do sistema).
+    tipo: numerica
+    unidade: transacoes
+    sinonimos:
+    - transacoes manha
+    - transacoes na manha
+  qtdTransacaoTarde:
+    descricao: Quantidade de transações na vida feitas no período da tarde (15h–21h, hora UTC do sistema).
+    tipo: numerica
+    unidade: transacoes
+    sinonimos:
+    - transacoes tarde
+    - transacoes na tarde
+  qtdTransacaoNoite:
+    descricao: Quantidade de transações na vida feitas no período da noite (22h–9h, hora UTC do sistema).
+    tipo: numerica
+    unidade: transacoes
+    sinonimos:
+    - transacoes noite
+    - transacoes na noite
+  pctTransacoesManha:
+    descricao: Proporção (0–1) das transações na vida feitas no período da manha (10h–14h, hora UTC do sistema).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual de transacoes manha
+  pctTransacoesTarde:
+    descricao: Proporção (0–1) das transações na vida feitas no período da tarde (15h–21h, hora UTC do sistema).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual de transacoes tarde
+  pctTransacoesNoite:
+    descricao: Proporção (0–1) das transações na vida feitas no período da noite (22h–9h, hora UTC do sistema).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual de transacoes noite
+  QtdTransacoesDiaVida:
+    descricao: Média de transações por dia ativo — toda a vida do cliente.
+    tipo: numerica
+    unidade: transacoes por dia
+    janela: Vida
+    sinonimos:
+    - transacoes por dia
+  QtdTransacoesDiaD7:
+    descricao: Média de transações por dia ativo — últimos 7 dias.
+    tipo: numerica
+    unidade: transacoes por dia
+    janela: D7
+    sinonimos:
+    - transacoes por dia d7
+    - transacoes por dia sete dias
+  QtdTransacoesDiaD14:
+    descricao: Média de transações por dia ativo — últimos 14 dias.
+    tipo: numerica
+    unidade: transacoes por dia
+    janela: D14
+    sinonimos:
+    - transacoes por dia d14
+    - transacoes por dia quatorze dias
+  QtdTransacoesDiaD28:
+    descricao: Média de transações por dia ativo — últimos 28 dias.
+    tipo: numerica
+    unidade: transacoes por dia
+    janela: D28
+    sinonimos:
+    - transacoes por dia d28
+    - transacoes por dia vinte e oito dias
+  QtdTransacoesDiaD56:
+    descricao: Média de transações por dia ativo — últimos 56 dias.
+    tipo: numerica
+    unidade: transacoes por dia
+    janela: D56
+    sinonimos:
+    - transacoes por dia d56
+    - transacoes por dia cinquenta e seis dias
+  pctAtivacaoMau:
+    descricao: Proporção (0–1) dos últimos 28 dias com atividade (qtdAtivacoesVidaD28 / 28).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - ativacao mau
+    - percentual de dias ativos d28
+  qtdHorasD7:
+    descricao: Horas estimadas de atividade (soma, por dia, do intervalo entre a primeira e a última transação) — últimos 7 dias.
+    tipo: numerica
+    unidade: horas
+    janela: D7
+    sinonimos:
+    - horas d7
+    - horas sete dias
+  qtdHorasD14:
+    descricao: Horas estimadas de atividade (soma, por dia, do intervalo entre a primeira e a última transação) — últimos 14 dias.
+    tipo: numerica
+    unidade: horas
+    janela: D14
+    sinonimos:
+    - horas d14
+    - horas quatorze dias
+  qtdHorasD28:
+    descricao: Horas estimadas de atividade (soma, por dia, do intervalo entre a primeira e a última transação) — últimos 28 dias.
+    tipo: numerica
+    unidade: horas
+    janela: D28
+    sinonimos:
+    - horas d28
+    - horas vinte e oito dias
+  qtdHorasD56:
+    descricao: Horas estimadas de atividade (soma, por dia, do intervalo entre a primeira e a última transação) — últimos 56 dias.
+    tipo: numerica
+    unidade: horas
+    janela: D56
+    sinonimos:
+    - horas d56
+    - horas cinquenta e seis dias
+  avgIntervaloDiasVida:
+    descricao: Intervalo médio em dias entre atividades — toda a vida do cliente.
+    tipo: numerica
+    unidade: dias
+    janela: Vida
+    sinonimos:
+    - intervalo entre atividades
+    - intervalo medio
+  avgIntervaloDiasD28:
+    descricao: Intervalo médio em dias entre atividades — últimos 28 dias.
+    tipo: numerica
+    unidade: dias
+    janela: D28
+    sinonimos:
+    - intervalo entre atividades d28
+    - intervalo medio d28
+  pctChatMessage:
+    descricao: Proporção (0–1) das transações do cliente no produto mensagens no chat.
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual mensagens no chat
+  pctAirflowLover:
+    descricao: Proporção (0–1) das transações do cliente no produto Airflow Lover.
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual airflow lover
+  pctRLover:
+    descricao: Proporção (0–1) das transações do cliente no produto R Lover.
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual r lover
+    revisar: false
+  pctResgatarPonei:
+    descricao: Proporção (0–1) das transações do cliente no produto resgatar ponei.
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual resgatar ponei
+    revisar: false
+  pctListadepresenca:
+    descricao: Proporção (0–1) das transações do cliente no produto lista de presença.
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual lista de presença
+    revisar: false
+  pctPresencaStreak:
+    descricao: Proporção (0–1) das transações do cliente no produto presença streak.
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual presença streak
+    revisar: false
+  pctTrocadePontosStreamElements:
+    descricao: Proporção (0–1) das transações do cliente no produto troca de pontos StreamElements.
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual troca de pontos streamelements
+    revisar: false
+  pctReembolsoTrocadePontosStreamElements:
+    descricao: Proporção (0–1) das transações do cliente no produto reembolso de troca de pontos StreamElements.
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual reembolso de troca de pontos streamelements
+  pctRPG:
+    descricao: Proporção (0–1) das transações do cliente em produtos da categoria rpg (itens e Daily Loot).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual rpg
+  pctChurnModel:
+    descricao: Proporção (0–1) das transações do cliente em produtos da categoria churn_model do sistema de pontos (Churn_2pp, Churn_5pp, Churn_10pp). Não é um curso.
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual churn model
+  qtdFrequencia:
+    descricao: Dias distintos com transação nos últimos 28 dias até dtRef (igual a qtdAtivacoesVidaD28).
+    tipo: numerica
+    sinonimos:
+    - frequencia
+  descLifeCycleAtual:
+    descricao: Fase do ciclo de vida do cliente no dtRef. 05-Perdido não aparece porque foi excluído da amostra.
+    tipo: categorica
+    sinonimos:
+    - fase
+    - ciclo de vida
+    - lifecycle
+    - fase atual
+    valores:
+      01-Curioso:
+      - curioso
+      - curiosos
+      02-Fiel:
+      - fiel
+      - fieis
+      02-Recuperado:
+      - recuperado
+      - recuperados
+      02-Reconquistado:
+      - reconquistado
+      - reconquistados
+      03-Turista:
+      - turista
+      - turistas
+      04-Desencantado:
+      - desencantado
+      - desencantados
+      05-Perdido:
+      - perdido
+      - perdidos
+  descLifeCycleD28:
+    descricao: Fase do ciclo de vida do cliente 28 dias antes do dtRef (vazia para quem ainda não existia). Única coluna onde 05-Perdido aparece.
+    tipo: categorica
+    sinonimos:
+    - fase d28
+    - fase 28 dias atras
+    - ciclo de vida d28
+    valores:
+      01-Curioso:
+      - curioso
+      - curiosos
+      02-Fiel:
+      - fiel
+      - fieis
+      02-Recuperado:
+      - recuperado
+      - recuperados
+      02-Reconquistado:
+      - reconquistado
+      - reconquistados
+      03-Turista:
+      - turista
+      - turistas
+      04-Desencantado:
+      - desencantado
+      - desencantados
+      05-Perdido:
+      - perdido
+      - perdidos
+  pctCurioso:
+    descricao: Proporção (0–1) dos dias anteriores ao dtRef (life_cycle é diário) em que o cliente esteve na fase curioso.
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual curioso
+  pctFiel:
+    descricao: Proporção (0–1) dos dias anteriores ao dtRef (life_cycle é diário) em que o cliente esteve na fase fiel.
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual fiel
+  pctTurista:
+    descricao: Proporção (0–1) dos dias anteriores ao dtRef (life_cycle é diário) em que o cliente esteve na fase turista.
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual turista
+  pctDesencantado:
+    descricao: Proporção (0–1) dos dias anteriores ao dtRef (life_cycle é diário) em que o cliente esteve na fase desencantado.
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual desencantado
+  pctPerdido:
+    descricao: Proporção (0–1) dos dias anteriores ao dtRef (life_cycle é diário) em que o cliente esteve na fase perdido.
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual perdido
+  pctReconquistado:
+    descricao: Proporção (0–1) dos dias anteriores ao dtRef (life_cycle é diário) em que o cliente esteve na fase reconquistado.
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual reconquistado
+  pctRecuperado:
+    descricao: Proporção (0–1) dos dias anteriores ao dtRef (life_cycle é diário) em que o cliente esteve na fase recuperado.
+    tipo: numerica
+    unidade: proporcao
+    sinonimos:
+    - percentual recuperado
+  ratioFreqGrupo:
+    descricao: Razão entre qtdFrequencia do cliente e a média de qtdFrequencia dos clientes na mesma fase atual, no mesmo dtRef.
+    tipo: numerica
+    sinonimos:
+    - frequencia relativa ao grupo
+  qtdCursosCompletos:
+    descricao: Quantidade de cursos com todos os episódios concluídos. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: cursos
+    sinonimos:
+    - cursos completos
+  qtdCursosIncompletos:
+    descricao: Quantidade de cursos iniciados e não concluídos. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: cursos
+    sinonimos:
+    - cursos incompletos
+  github2025:
+    descricao: Proporção (0–1) de episódios concluídos do curso github2025. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  python2025:
+    descricao: Proporção (0–1) de episódios concluídos do curso python2025. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  loyaltyPredict2025:
+    descricao: Proporção (0–1) de episódios concluídos do curso loyaltyPredict2025. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  estatistica2025:
+    descricao: Proporção (0–1) de episódios concluídos do curso estatistica2025. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  machineLearning2025:
+    descricao: Proporção (0–1) de episódios concluídos do curso machineLearning2025. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  sql2025:
+    descricao: Proporção (0–1) de episódios concluídos do curso sql2025. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  carreira:
+    descricao: Proporção (0–1) de episódios concluídos do curso carreira. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  pandas2025:
+    descricao: Proporção (0–1) de episódios concluídos do curso pandas2025. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  sql2020:
+    descricao: Proporção (0–1) de episódios concluídos do curso sql2020. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  pandas2024:
+    descricao: Proporção (0–1) de episódios concluídos do curso pandas2024. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  plataformaMl2026:
+    descricao: Proporção (0–1) de episódios concluídos do curso plataformaMl2026. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  python2024:
+    descricao: Proporção (0–1) de episódios concluídos do curso python2024. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  ragia:
+    descricao: Proporção (0–1) de episódios concluídos do curso ragia. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  estatistica2024:
+    descricao: Proporção (0–1) de episódios concluídos do curso estatistica2024. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  mlflow2025:
+    descricao: Proporção (0–1) de episódios concluídos do curso mlflow2025. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  github2024:
+    descricao: Proporção (0–1) de episódios concluídos do curso github2024. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  dsDatabricks2024:
+    descricao: Proporção (0–1) de episódios concluídos do curso dsDatabricks2024. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  ml2024:
+    descricao: Proporção (0–1) de episódios concluídos do curso ml2024. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  nekt2025:
+    descricao: Proporção (0–1) de episódios concluídos do curso nekt2025. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  streamlit2025:
+    descricao: Proporção (0–1) de episódios concluídos do curso streamlit2025. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  lagoMago2024:
+    descricao: Proporção (0–1) de episódios concluídos do curso lagoMago2024. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  tramparLakehouse2024:
+    descricao: Proporção (0–1) de episódios concluídos do curso tramparLakehouse2024. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  go2026:
+    descricao: Proporção (0–1) de episódios concluídos do curso go2026. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  f1Lake:
+    descricao: Proporção (0–1) de episódios concluídos do curso f1Lake. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  speedF1:
+    descricao: Proporção (0–1) de episódios concluídos do curso speedF1. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  coletaDados2024:
+    descricao: Proporção (0–1) de episódios concluídos do curso coletaDados2024. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  dsPontos2024:
+    descricao: Proporção (0–1) de episódios concluídos do curso dsPontos2024. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  matchmakingTramparDeCasa2024:
+    descricao: Proporção (0–1) de episódios concluídos do curso matchmakingTramparDeCasa2024. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  tseAnalytics2024:
+    descricao: Proporção (0–1) de episódios concluídos do curso tseAnalytics2024. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  iaCanal2025:
+    descricao: Proporção (0–1) de episódios concluídos do curso iaCanal2025. Vazia para clientes sem conta na plataforma de cursos (~96% da base).
+    tipo: numerica
+    unidade: proporcao
+    sinonimos: []
+  qtdDiasUltiAtividade:
+    descricao: Dias desde a última atividade na plataforma de cursos (habilidades, episódios ou recompensas), não no sistema de pontos. Vazia para ~96% da base.
+    tipo: numerica
+    unidade: dias
+    sinonimos:
+    - recencia em cursos
+    - dias sem atividade em cursos
+    - dias desde a ultima atividade em cursos
+
